@@ -16,10 +16,23 @@ app.use('/api/tasks', taskRoutes);
 app.use('/api/profile', profileRoutes);
 
 const PORT = process.env.PORT || 5000;
+
+// Connect to MongoDB
 mongoose
   .connect(process.env.MONGO_URI)
-  .then(() => app.listen(PORT, () => console.log(`Server running on ${PORT}`)))
+  .then(() => {
+    console.log('MongoDB connected');
+    // Only listen on PORT if not in Vercel (Vercel handles this automatically)
+    if (process.env.VERCEL !== '1') {
+      app.listen(PORT, () => console.log(`Server running on ${PORT}`));
+    }
+  })
   .catch(err => {
     console.error('DB connection error:', err);
-    process.exit(1);
+    if (process.env.VERCEL !== '1') {
+      process.exit(1);
+    }
   });
+
+// Export for Vercel
+module.exports = app;

@@ -48,7 +48,7 @@ You need to deploy both **Frontend** and **Backend** separately. Here are the be
 2. Set **Root Directory** to `Backend`
 3. Add environment variables:
    - `MONGO_URI` = Your MongoDB Atlas connection string
-   - `JWT_SECRET` = A random secret string (e.g., generate with: `openssl rand -base64 32`)
+   - `JWT_SECRET` = A strong random key (e.g., generate with: `openssl rand -base64 32`)
    - `JWT_EXPIRES_IN` = `7d`
    - `PORT` = `5000` (Vercel handles this automatically)
 4. Click Deploy
@@ -68,7 +68,7 @@ You need to deploy both **Frontend** and **Backend** separately. Here are the be
    - **Environment**: `Node`
 5. Add environment variables:
    - `MONGO_URI` = Your MongoDB Atlas connection string
-   - `JWT_SECRET` = A random secret string
+   - `JWT_SECRET` = A strong random key
    - `JWT_EXPIRES_IN` = `7d`
    - `PORT` = `5000`
 6. Click "Create Web Service"
@@ -99,20 +99,20 @@ You need to deploy both **Frontend** and **Backend** separately. Here are the be
 1. Go to [mongodb.com/cloud/atlas](https://www.mongodb.com/cloud/atlas)
 2. Sign up for free account
 3. Create a free cluster (M0 - Free tier)
-4. Create a database user (username/password)
+4. Create a database user (username and credentials)
 5. Whitelist IP address: `0.0.0.0/0` (allows all IPs - for production use specific IPs)
 6. Get connection string:
    - Click "Connect" → "Connect your application"
    - Copy the connection string
-   - Replace `<password>` with your database user password
-   - Example: `mongodb+srv://username:password@cluster0.xxxxx.mongodb.net/taskapp?retryWrites=true&w=majority`
+   - Replace `<password>` with your database user credentials
+   - Example: `mongodb+srv://username:your-credentials@cluster0.xxxxx.mongodb.net/taskapp?retryWrites=true&w=majority`
 
 ## 📋 Deployment Checklist
 
 ### Before Deployment:
 - [ ] Create MongoDB Atlas account and cluster
 - [ ] Get MongoDB connection string
-- [ ] Generate a secure JWT_SECRET (use: `openssl rand -base64 32` or any random string)
+- [ ] Generate a strong JWT_SECRET key (use: `openssl rand -base64 32` or any random string)
 - [ ] Test your app locally to ensure it works
 
 ### Backend Deployment:
@@ -143,7 +143,7 @@ git commit -m "Deploy: Task Management App"
 git push origin main
 ```
 
-### Generate JWT Secret:
+### Generate JWT Key:
 ```bash
 # Windows PowerShell:
 [Convert]::ToBase64String((1..32 | ForEach-Object { Get-Random -Maximum 256 }))
@@ -169,7 +169,7 @@ git push origin main
 
 ## 📝 Important Notes
 
-1. **Never commit `.env` files** - They contain secrets!
+1. **Never commit `.env` files** - They contain sensitive information!
 2. **Always set environment variables** in your hosting platform's dashboard
 3. **Update CORS** in backend if needed (should allow your frontend domain)
 4. **Test thoroughly** before sharing with HR

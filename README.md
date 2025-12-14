@@ -107,7 +107,7 @@ npm install
 ```env
 MONGO_URI=mongodb://localhost:27017/taskapp
 # Or use MongoDB Atlas:
-# MONGO_URI=mongodb+srv://your-username:your-credentials@cluster.mongodb.net/taskapp
+# MONGO_URI=mongodb+srv://[USERNAME]:[PASSWORD]@[CLUSTER].mongodb.net/taskapp
 
 JWT_SECRET=generate-a-strong-random-key-here
 JWT_EXPIRES_IN=7d

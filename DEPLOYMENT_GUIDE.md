@@ -105,7 +105,8 @@ You need to deploy both **Frontend** and **Backend** separately. Here are the be
    - Click "Connect" → "Connect your application"
    - Copy the connection string
    - Replace `<password>` with your database user credentials
-   - Example: `mongodb+srv://username:your-credentials@cluster0.xxxxx.mongodb.net/taskapp?retryWrites=true&w=majority`
+   - Format: `mongodb+srv://[USERNAME]:[PASSWORD]@[CLUSTER].mongodb.net/taskapp?retryWrites=true&w=majority`
+   - Note: Replace [USERNAME], [PASSWORD], and [CLUSTER] with your actual values from MongoDB Atlas
 
 ## 📋 Deployment Checklist
 
